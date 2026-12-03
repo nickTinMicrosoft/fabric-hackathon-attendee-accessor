@@ -91,7 +91,7 @@
   let reservedNumber = null;
   const showAccount = (number, secret = "", reserved = false) => {
     document.getElementById("credentials").hidden = false;
-    document.getElementById("account-upn").value = `Fabric.User${number}.arl26@estdcorp.onmicrosoft.com`;
+    document.getElementById("account-upn").value = `Fabric.User${number}.ral26@estdcorp.onmicrosoft.com`;
     document.getElementById("account-label").textContent = reserved
       ? `User ${number} of 50 / Reserved for this browser`
       : `User ${number} / Username generated`;

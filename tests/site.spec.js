@@ -28,7 +28,7 @@ test("manual credential helper uses the event UPN and never persists passwords",
   await page.goto("./");
   await page.locator("#user-number").fill("5");
   await page.getByRole("button", { name: "Use number" }).click();
-  await expect(page.locator("#account-upn")).toHaveValue("Fabric.User5.arl26@estdcorp.onmicrosoft.com");
+  await expect(page.locator("#account-upn")).toHaveValue("Fabric.User5.ral26@estdcorp.onmicrosoft.com");
   await expect(page.locator("#account-label")).toHaveText("User 5 / Username generated");
   await expect(page.locator("#account-password")).toHaveAttribute("type", "password");
   await page.locator("#account-password").fill("private-test-value");
@@ -82,7 +82,7 @@ test("username generation accepts any digit sequence without a pool limit or pre
   for (const number of ["0", "51", "999", "005", "90071992547409931234567890"]) {
     await page.locator("#user-number").fill(number);
     await page.getByRole("button", { name: "Use number" }).click();
-    await expect(page.locator("#account-upn")).toHaveValue(`Fabric.User${number}.arl26@estdcorp.onmicrosoft.com`);
+    await expect(page.locator("#account-upn")).toHaveValue(`Fabric.User${number}.ral26@estdcorp.onmicrosoft.com`);
     await expect(page.locator("#account-label")).not.toContainText("of 50");
   }
 });
@@ -110,7 +110,7 @@ test("copy username copies the generated event address", async ({ page }) => {
   await page.locator("#user-number").fill("5");
   await page.getByRole("button", { name: "Use number" }).click();
   await page.getByRole("button", { name: "Copy username", exact: true }).click();
-  expect(await page.evaluate(() => window.copiedUsername)).toBe("Fabric.User5.arl26@estdcorp.onmicrosoft.com");
+  expect(await page.evaluate(() => window.copiedUsername)).toBe("Fabric.User5.ral26@estdcorp.onmicrosoft.com");
   await expect(page.locator("#global-status")).toContainText("username copied");
 });
 
@@ -188,7 +188,7 @@ test("online claim returns credentials, recovers token, and disables manual swit
     await route.fulfill({ json: { number: 24, password: "runtime-test-secret" } });
   });
   await page.locator("#claim-button").click();
-  await expect(page.locator("#account-upn")).toHaveValue("Fabric.User24.arl26@estdcorp.onmicrosoft.com");
+  await expect(page.locator("#account-upn")).toHaveValue("Fabric.User24.ral26@estdcorp.onmicrosoft.com");
   await expect(page.locator("#account-password")).toHaveValue("runtime-test-secret");
   await expect(page.locator("#user-number")).toBeDisabled();
   await expect(page.locator("#event-code")).toHaveValue("");
@@ -197,7 +197,7 @@ test("online claim returns credentials, recovers token, and disables manual swit
   await page.locator("#claim-details summary").click();
   await page.locator("#event-code").fill("test-code-not-production");
   await page.locator("#claim-button").click();
-  await expect(page.locator("#account-upn")).toHaveValue("Fabric.User24.arl26@estdcorp.onmicrosoft.com");
+  await expect(page.locator("#account-upn")).toHaveValue("Fabric.User24.ral26@estdcorp.onmicrosoft.com");
   expect(tokens).toHaveLength(2);
   expect(tokens[0]).toBe(tokens[1]);
 });
@@ -237,8 +237,8 @@ test("two simultaneous tabs share a single reservation token", async ({ page, co
   await configureApi(page, respond);
   await configureApi(other, respond);
   await Promise.all([page.locator("#claim-button").click(), other.locator("#claim-button").click()]);
-  await expect(page.locator("#account-upn")).toHaveValue("Fabric.User7.arl26@estdcorp.onmicrosoft.com");
-  await expect(other.locator("#account-upn")).toHaveValue("Fabric.User7.arl26@estdcorp.onmicrosoft.com");
+  await expect(page.locator("#account-upn")).toHaveValue("Fabric.User7.ral26@estdcorp.onmicrosoft.com");
+  await expect(other.locator("#account-upn")).toHaveValue("Fabric.User7.ral26@estdcorp.onmicrosoft.com");
   expect(tokens).toHaveLength(2);
   expect(new Set(tokens).size).toBe(1);
   await other.close();

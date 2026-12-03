@@ -104,9 +104,14 @@ numbers and passwords, and attendees use the username/copy helper. No password
 is stored in the repository, page source, or browser storage.
 
 The username helper accepts any sequence of digits with no 1-50 limit. For
-example, `5` generates `Fabric.User5.arl26@estdcorp.onmicrosoft.com`. It preserves
+example, `5` generates `Fabric.User5.ral26@estdcorp.onmicrosoft.com`. It preserves
 leading zeros and long numbers exactly. Generating a username does not create,
 validate, or reserve an account.
+
+To change the username format, edit the `account-upn` assignment inside
+`showAccount` in [`assets/site.js`](assets/site.js). Keep `${number}` where the
+attendee's number belongs, update the expected usernames in `tests/site.spec.js`,
+and push to `main` to rebuild and publish the site.
 
 **Automatic assignment requires a backend.** GitHub Pages cannot atomically
 reserve accounts. The optional [Azure access service](https://github.com/nickTinMicrosoft/fabric-hackathon-attendee-accessor/blob/main/api/README.md) uses
