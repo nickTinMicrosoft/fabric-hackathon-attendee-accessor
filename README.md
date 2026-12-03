@@ -113,6 +113,11 @@ To change the username format, edit the `account-upn` assignment inside
 attendee's number belongs, update the expected usernames in `tests/site.spec.js`,
 and push to `main` to rebuild and publish the site.
 
+For this hackathon page, the `Example:` text beside the event password in
+`index.html` is an intentionally public, nonfunctional example, not a credential.
+The organizer updates it for each hackathon; include those requested example
+changes when publishing. Never replace it with an actual account password.
+
 **Automatic assignment requires a backend.** GitHub Pages cannot atomically
 reserve accounts. The optional [Azure access service](https://github.com/nickTinMicrosoft/fabric-hackathon-attendee-accessor/blob/main/api/README.md) uses
 transactional claims to allocate numbers 1-50 without duplicate assignments,
