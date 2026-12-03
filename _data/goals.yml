@@ -11,11 +11,11 @@
 - number: 2
   title: Make it trustworthy
   layer: Silver
-  description: Build typed, deduplicated Delta tables and connect records with shared parcel keys.
+  description: Build typed, deduplicated Delta tables with notebooks or optional dbt jobs, and connect records with shared parcel keys.
   url: /Documents/Fabric%20Hackathon%20-%20Goal%202.html
   tasks:
     - Create SilverLakehouse with schemas enabled.
-    - Conform SQL data and flatten Cosmos profiles using Copilot.
+    - Conform SQL data and flatten Cosmos profiles using notebooks or dbt.
     - Load appeals, validate keys, and retain synthetic-data flags.
   notebooks:
     - 1 - SQL Assessment to Silver.ipynb
