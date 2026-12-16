@@ -30,6 +30,7 @@ test("manual credential helper uses the event UPN and never persists passwords",
   await page.getByRole("button", { name: "Use number" }).click();
   await expect(page.locator("#account-upn")).toHaveValue("Fabric.User5.lc26@estdcorp.onmicrosoft.com");
   await expect(page.locator("#account-label")).toHaveText("User 5 / Username generated");
+  await expect(page.locator("#credentials").getByRole("link", { name: "Open Microsoft Fabric" })).toHaveCount(0);
   await expect(page.locator("#account-password")).toHaveAttribute("type", "password");
   await page.locator("#account-password").fill("private-test-value");
   await page.getByLabel("Show password", { exact: true }).check();
