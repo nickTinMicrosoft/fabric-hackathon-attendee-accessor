@@ -23,7 +23,7 @@ cells.
 | ADLS shortcut | **Required:** `appeals` under `BronzeLakehouse/Files` | Appeal Parquet path |
 | SQL mirrored database | **Suggested:** `Property Assessment SQL Mirror` | `sql_mirror_item` in notebook 1 |
 | Cosmos mirrored database | **Suggested:** `Property Profiles Mirror` | `cosmos_mirror_item` in notebook 2 |
-| Foundry Variable Library | **Suggested:** `HackathonVariables` | `variable_library_name` in notebook 3a |
+| Foundry Variable Library | **Optional:** `HackathonVariables` | Only when notebook 3a explicitly selects `variable_library` configuration |
 | Gold semantic model | **Suggested:** `Property Assessment Model` | Goal 4 |
 | Power BI report | **Suggested:** `Property Assessment Insights` | Goal 4 |
 | Fabric ontology | **Required:** `PropertyAssessmentOntology` | Goal 4 and notebook 5 |
@@ -35,21 +35,32 @@ renaming an environment-owned Fabric item. If a required Lakehouse or shortcut
 name must change, update every dependent notebook parameter or path before
 running the labs.
 
-### Foundry Variable Library values
+### Foundry connection settings
 
-Notebook 3a reads environment configuration from the active value set in the
-Variable Library. Define:
+Notebook 3a defaults to a single manual setup cell with four nonsecret values.
+No Variable Library or dated API version is required. Do not commit the lab's
+environment-specific values.
 
 | Variable | Required | Purpose |
 |---|---|---|
-| `foundry_endpoint` | Yes | Azure OpenAI-compatible model endpoint exposed by the Foundry resource |
-| `chat_deployment` | Yes | Chat-model deployment name |
-| `api_version` | Yes | API version supported by the deployment |
-| `key_vault_uri` | Only for key authentication | Key Vault URI containing the API key |
-| `foundry_key_secret_name` | Only for key authentication | Secret name holding the API key |
+| `foundry_endpoint` | Yes | HTTPS Foundry model resource root or `/openai/v1/` endpoint, not a project URL |
+| `chat_deployment` | Yes | Deployment name of a chat model supporting strict JSON-schema output |
+| `key_vault_uri` | Yes | Azure Key Vault URL containing the resource key |
+| `foundry_key_secret_name` | Yes | Secret name holding the resource key |
 
-When the Key Vault variables are blank, notebook 3a uses the notebook user's
-Entra token. Never place an endpoint key directly in a committed notebook.
+The facilitator must deploy the model, enable the lab's approved key-based
+access, grant attendees secret-read permissions, and verify network access.
+Keys are retrieved at runtime and never printed or stored in tables. There is
+no automatic Entra-token fallback. For advanced configuration only, set
+`configuration_source = "variable_library"` and define these same four values
+in the active value set of `HackathonVariables`.
+
+Run notebook 3 with `ai_provider = "foundry"` for ingestion only, then notebook
+3a in sample mode before opting into full enrichment. The full output is
+`dbo.fact_appeal_foundry_ai`; sample output is separate. The checkpoint table
+`dbo.appeal_foundry_ai_checkpoint` retains successful results and sanitized
+failures for resumption. Never run multiple copies concurrently against these
+tables. See [Goal 3](Fabric%20Hackathon%20-%20Goal%203.md) for setup and recovery.
 
 ## End-to-end architecture
 

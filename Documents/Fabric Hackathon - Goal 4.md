@@ -30,6 +30,13 @@ Keep `appeal_ai_source_table` set to `fact_appeal_ai` for the built-in Fabric AI
 path. Change it to `fact_appeal_foundry_ai` when you completed the alternate
 Foundry path in notebook 3a. Both tables expose the same `ai_*` signal columns.
 
+For Foundry, finish a successful `run_mode = "full"` run first. The default
+sample table is only for review, not Gold input. Before writing any marts,
+notebook 4 checks that the AI table covers the current appeal IDs and narratives,
+has valid signals, and (for Foundry) contains only successful full-run rows.
+Failed or incomplete enrichment must be fixed and rerun in Goal 3; missing
+follow-up values must not silently become `false`.
+
 Recommended marts:
 
 | Mart | Business questions |

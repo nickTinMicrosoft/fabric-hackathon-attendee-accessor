@@ -63,7 +63,8 @@ reference notebooks when you need a starting point.
 - permission to create Lakehouses, mirrored databases, shortcuts, semantic
   models, reports, ontology items, and data agents
 - source connection details provided by the facilitator
-- Fabric AI functions enabled for Goal 3
+- Fabric AI functions enabled for Goal 3's built-in path, or a configured Foundry
+  deployment and Key Vault secret access for the alternate notebook 3a path
 - Fabric Ontology (preview) enabled for Goal 4
 - Fabric data agent and required Copilot tenant settings enabled for Goal 4
 

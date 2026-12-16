@@ -28,7 +28,7 @@ Use these names unless your facilitator provides alternatives:
 | ADLS shortcut under Bronze Files | `appeals` |
 | SQL mirrored database | Suggested: `Property Assessment SQL Mirror` |
 | Cosmos mirrored database | Suggested: `Property Profiles Mirror` |
-| Foundry Variable Library | Suggested: `HackathonVariables` |
+| Foundry Variable Library | Optional advanced setup only: `HackathonVariables` |
 | Fabric ontology | Required for Goal 4: `PropertyAssessmentOntology` |
 | Managed table schema | `dbo` |
 
