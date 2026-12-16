@@ -28,8 +28,11 @@ Both routes must produce the same Silver tables for Goals 3 and 4.
 3. Set its SQL mirror item parameter and run every cell.
 4. Import
    [`2 - Cosmos Property Profiles to Silver.ipynb`](../Notebooks/2%20-%20Cosmos%20Property%20Profiles%20to%20Silver.ipynb).
-5. Follow its Markdown prompts to use Fabric Copilot to generate each code
-   cell. Set the Cosmos mirror item parameter to the actual lab item name.
+5. Use Fabric Copilot for **only the first three code cells**: configure the
+   default Silver lakehouse, define the mirror/table-path parameters, and read
+   the mirrored Delta table into `raw`. Set the parameters to the actual lab
+   names/path, not guessed source identifiers. All later cells contain supplied
+   answer code; run them unchanged to normalize, transform, validate, and publish.
 6. Import
    [`3 - ADLS Appeals to Silver and AI.ipynb`](../Notebooks/3%20-%20ADLS%20Appeals%20to%20Silver%20and%20AI.ipynb).
 7. Run the ingestion and conformance cells now; the AI cells are used in Goal 3.
@@ -37,6 +40,27 @@ Both routes must produce the same Silver tables for Goals 3 and 4.
 The completed notebook implementations are retained under
 [`Notebooks/Answers`](https://github.com/nickTinMicrosoft/fabric-hackathon-attendee-accessor/tree/main/Notebooks/Answers) for facilitator support and
 post-exercise comparison.
+
+### Cosmos notebook: short Copilot demo, reliable finish
+
+The three prompts constrain Copilot to a single cell and fixed variable names.
+The source-reader prompt and reference handle Fabric item-list pagination.
+If a generated cell fails, use that matching setup cell from the answer notebook
+to continue; do not rewrite the remaining notebook with repeated `/fix` calls.
+
+The supplied code handles both JSON-string nested columns and already-typed
+Spark structs/arrays. It uses explicit schemas and rejects malformed JSON,
+unknown synthetic flags, mismatched `id`/`parcelId` keys, invalid GeoJSON points,
+and conflicting versions of the same parcel or inspection. Exact duplicates
+collapse; missing or empty inspection histories do not remove property profiles.
+Coordinates remain in `[longitude, latitude]` order, and inspection observations
+remain arrays.
+
+Both Silver DataFrames must pass column/type, coverage, key, date, and
+relationship checks before either table is overwritten. `dbo.dim_parcel` from
+notebook 1 is required for parcel validation. The final writes are separate
+Delta transactions; after a storage failure, resolve it and rerun the supplied
+publish cell. The output names and columns remain compatible with notebook 4.
 
 ## Optional dbt job route
 

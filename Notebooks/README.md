@@ -7,15 +7,25 @@ the lab without embedding Azure server, database, or storage names.
 | Order | Notebook | Purpose |
 |---|---|---|
 | 1 | `1 - SQL Assessment to Silver.ipynb` | Conform mirrored SQL parcel, assessment, sale, and reference tables |
-| 2 | `2 - Cosmos Property Profiles to Silver.ipynb` | Use detailed Fabric Copilot prompts to flatten property documents and explode inspection arrays |
+| 2 | `2 - Cosmos Property Profiles to Silver.ipynb` | Three Copilot setup/read exercises, then supplied normalization, profile/inspection transformations, checks, and Delta writes |
 | 3 | `3 - ADLS Appeals to Silver and AI.ipynb` | Load appeals; `ai_provider = "fabric"` enriches with built-in AI, `"foundry"` runs ingestion only |
 | 3a | `3a - ADLS Appeals with Foundry AI.ipynb` | Foundry structured enrichment with one setup cell, Key Vault authentication, sample/full modes, and resumable checkpoints |
 | 4 | `4 - Property Assessment Gold Marts.ipynb` | Build joined analytical marts in the Gold Lakehouse |
 | 5 | `5 - Property Assessment Data Agent Lab.ipynb` | Build the Gold ontology, configure agent grounding, and evaluate relationship-aware questions |
 
 Completed reference versions are available in [`Answers`](Answers/). Notebook 2
-in the main folder intentionally contains only Markdown instructions, Copilot
-prompts, and empty code cells.
+in the main folder leaves **only the first three code cells** empty for Copilot:
+configure Silver, set two parameters, and read the mirror. Every later cell
+contains runnable answer code. The answer notebook fills in those same three
+setup cells and shares all downstream code with the attendee notebook.
+
+After generating and running the first three cells, run the supplied cells
+unchanged. They normalize nested JSON strings or typed structs/arrays, validate
+keys/synthetic flags/coordinates, and build `dbo.property_profile` and
+`dbo.fact_inspection`. Both outputs are checked before either overwrite starts.
+Run notebook 1 first: `dbo.dim_parcel` supplies the authoritative parcel keys.
+If a generated setup cell fails, use the matching reference cell rather than
+repeatedly rewriting the supplied transformations with `/fix`.
 
 ## Expected workspace items
 
