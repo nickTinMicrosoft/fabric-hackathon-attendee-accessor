@@ -7,7 +7,7 @@
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>{{ page.title | escape }} | Fabric Field Lab</title>
   <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}">
-  <script src="{{ '/assets/site.js' | relative_url }}" defer></script>
+  <script src="{{ '/assets/site.js' | relative_url }}?v={{ site.time | default: 'now' | date: '%s' }}" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>

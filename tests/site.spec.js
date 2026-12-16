@@ -79,7 +79,7 @@ test("configured badge registration links to Forms without collecting email on P
 
 test("username generation accepts any digit sequence without a pool limit or precision loss", async ({ page }) => {
   await page.goto("./");
-  for (const number of ["0", "51", "999", "005", "90071992547409931234567890"]) {
+  for (const number of ["0", "35", "51", "999", "005", "90071992547409931234567890"]) {
     await page.locator("#user-number").fill(number);
     await page.getByRole("button", { name: "Use number" }).click();
     await expect(page.locator("#account-upn")).toHaveValue(`Fabric.User${number}.lc26@estdcorp.onmicrosoft.com`);
@@ -168,7 +168,7 @@ test("downloads and guides remain usable without JavaScript", async ({ browser, 
 });
 
 async function configureApi(page, respond) {
-  await page.route("**/assets/site.js", async (route) => {
+  await page.route("**/assets/site.js?*", async (route) => {
     const source = await readFile(new URL("../assets/site.js", import.meta.url), "utf8");
     await route.fulfill({
       contentType: "text/javascript",
